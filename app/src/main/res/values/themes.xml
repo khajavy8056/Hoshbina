@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.Hoshbina" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+        <item name="colorAccent">@color/colorAccent</item>
+        <item name="android:windowBackground">@color/bg_dark</item>
+        <item name="android:textColor">@color/text_on_dark</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+
+    <style name="HoshbinaButton" parent="Widget.MaterialComponents.Button">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">80dp</item>
+        <item name="android:layout_margin">12dp</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:padding">16dp</item>
+    </style>
+
+    <style name="HoshbinaButton.Critical">
+        <item name="backgroundTint">@color/btn_critical</item>
+    </style>
+    <style name="HoshbinaButton.Success">
+        <item name="backgroundTint">@color/btn_success</item>
+    </style>
+    <style name="HoshbinaButton.Warn">
+        <item name="backgroundTint">@color/btn_warn</item>
+    </style>
+    <style name="HoshbinaButton.Info">
+        <item name="backgroundTint">@color/btn_info</item>
+    </style>
+</resources>

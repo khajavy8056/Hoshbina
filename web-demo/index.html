@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>هوش‌بینا — دمو وب (کنترل + تشخیص)</title>
+<style>
+  * { box-sizing: border-box; margin:0; padding:0; font-family: system-ui, 'Segoe UI', Tahoma, sans-serif; }
+  body { background:#0a0f1a; color:#e6edf3; min-height:100vh; padding:12px; }
+  header { background:linear-gradient(90deg,#0D47A1,#1565C0); padding:14px; border-radius:10px; margin-bottom:12px; }
+  header h1 { font-size:20px; color:white; display:flex; align-items:center; gap:10px; }
+  header .dot { width:10px;height:10px;background:#3fb950;border-radius:50%; animation:pulse 1.5s infinite;}
+  @keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.4} }
+  .grid { display:grid; grid-template-columns: 1fr 360px; gap:12px; }
+  @media (max-width: 900px) { .grid { grid-template-columns:1fr; } }
+  .panel { background:#161b22; border:1px solid #30363d; border-radius:10px; padding:12px; }
+  .panel h2 { font-size:15px; color:#58a6ff; margin-bottom:10px; border-bottom:1px solid #30363d; padding-bottom:6px;}
+  video { width:100%; border-radius:8px; background:#000; transform:scaleX(-1); }
+  canvas { position:absolute; top:0; left:0; width:100%; height:100%; transform:scaleX(-1); }
+  .cam-wrap { position:relative; background:#000; border-radius:8px; overflow:hidden; }
+  .bev { width:100%; height:260px; background:#0d1117; border-radius:8px; display:block; }
+  .cmd-box { background:#0d1117; border-radius:8px; padding:16px; margin-top:10px; text-align:center; min-height:90px; display:flex; flex-direction:column; justify-content:center;}
+  .cmd-danger { background:#3d0f0d; border:2px solid #f85149; }
+  .cmd-warn { background:#3d2e0d; border:2px solid #d29922; }
+  .cmd-ok { background:#0d2818; border:2px solid #3fb950; }
+  .cmd-big { font-size:36px; font-weight:bold; margin-bottom:6px; }
+  .cmd-small { font-size:14px; color:#8b949e; }
+  .controls { display:grid; gap:8px; margin-top:10px; }
+  button { background:#1f6feb; color:white; border:0; padding:12px; border-radius:8px; font-size:15px; cursor:pointer; font-weight:bold;}
+  button.danger { background:#da3633; }
+  button.warn { background:#d29922; color:#111;}
+  button.ok { background:#2ea043; }
+  button:disabled { opacity:0.4; cursor:not-allowed; }
+  .stats { display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:13px; margin-top:8px; }
+  .stat { background:#0d1117; padding:8px; border-radius:6px; }
+  .stat .k { color:#8b949e; font-size:11px; }
+  .stat .v { font-size:18px; font-weight:bold; color:#58a6ff; }
+  .haptic { display:flex; gap:10px; justify-content:center; margin-top:8px; }
+  .hm { width:80px; height:80px; border-radius:50%; background:#222; display:flex; align-items:center; justify-content:center; font-weight:bold; color:#555; transition:all 0.15s; border:3px solid #333;}
+  .hm.on { background:#d29922; color:#000; border-color:#f0b429; box-shadow:0 0 20px #d29922aa;}
+  .route-editor { width:100%; min-height:120px; font-family:monospace; background:#0d1117; color:#3fb950; border:1px solid #30363d; border-radius:6px; padding:8px; font-size:12px; direction:ltr; text-align:left;}
+  label { display:block; font-size:13px; color:#8b949e; margin-top:8px; margin-bottom:4px;}
+  select, input { width:100%; background:#0d1117; color:#e6edf3; border:1px solid #30363d; padding:8px; border-radius:6px;}
+  .legend { font-size:11px; color:#8b949e; margin-top:6px; line-height:1.5;}
+</style>
+</head>
+<body>
+<header>
+  <h1>👁 <span>هوش‌بینا</span> — دمو کنترل و هدایت <span class="dot" id="liveDot" style="visibility:hidden"></span></h1>
+</header>
+
+<div class="grid">
+  <div>
+    <div class="panel">
+      <h2>📷 دوربین زنده (باید در محلی با پیاده‌رو/مسیر تست شود)</h2>
+      <div class="cam-wrap">
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="overlay"></canvas>
+      </div>
+
+      <div class="cmd-box cmd-ok" id="cmdBox">
+        <div class="cmd-big" id="cmdText">آماده</div>
+        <div class="cmd-small" id="cmdSub">دکمه «شروع» را بزنید</div>
+      </div>
+
+      <div class="haptic">
+        <div class="hm" id="hmL">◀ چپ</div>
+        <div class="hm" id="hmC">●</div>
+        <div class="hm" id="hmR">راست ▶</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="k">فرمان</div><div class="v" id="stSteer">0°</div></div>
+        <div class="stat"><div class="k">سرعت هدف</div><div class="v" id="stSpeed">1.2 m/s</div></div>
+        <div class="stat"><div class="k">خطا جانبی</div><div class="v" id="stLat">—</div></div>
+        <div class="stat"><div class="k">فاصله مانع</div><div class="v" id="stObs">—</div></div>
+        <div class="stat"><div class="k">TTC (برخورد)</div><div class="v" id="stTTC">—</div></div>
+        <div class="stat"><div class="k">نرخ فریم</div><div class="v" id="stFps">—</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="panel">
+      <h2>🎮 کنترل</h2>
+      <div class="controls">
+        <button id="btnStart" class="ok">▶ شروع / فعال‌سازی وب‌کم</button>
+        <button id="btnStop" class="danger" disabled>⬛ توقف</button>
+        <label><strong>منبع تشخیص مانع:</strong></label>
+        <select id="detMode">
+          <option value="motion">تشخیص حرکت (ساده، بدون مدل)</option>
+          <option value="color">تشخیص رنگ (قرمز=خودرو/خطر)</option>
+          <option value="cocossd">COCO-SSD (یولو/مدل، ۱۰ مگابایت)</option>
+        </select>
+        <label><strong>مسیر نمونه (نقاط متر):</strong></label>
+        <textarea class="route-editor" id="routeText">0,0
+5,0
+10,0.5
+15,1.5
+20,0
+25,-1
+30,0
+35,0.5
+40,0
+</textarea>
+        <div class="legend">هر خط: (X متر جلو , Y متر چپ). این مسیر مرجع است و کنترلر سعی می‌کند شما را روی خط وسط نگه دارد.</div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:12px">
+      <h2>🗺 نمای پرنده (Bird's Eye View)</h2>
+      <canvas class="bev" id="bev" width="360" height="260"></canvas>
+      <div class="legend">سبز = مسیر، آبی = کاربر، قرمز = مانع، نارنجی = پیش‌بینی</div>
+    </div>
+
+    <div class="panel" style="margin-top:12px">
+      <h2>📋 لاگ هدایت</h2>
+      <div id="log" style="max-height:180px; overflow-y:auto; font-family:monospace; font-size:12px; color:#a5d6ff; background:#0d1117; padding:8px; border-radius:6px; direction:ltr; text-align:left;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TensorFlow.js + COCO-SSD -->
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
+
+<script src="js/trajectory.js"></script>
+<script src="js/controllers.js"></script>
+<script src="js/perception.js"></script>
+<script src="js/narrator.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_dark"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center_horizontal">
+
+        <!-- ====== Status area (top) ====== -->
+        <TextView
+            android:id="@+id/tvGreeting"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="👁 هوش‌بینا"
+            android:textColor="#FFFFFF"
+            android:textSize="32sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="8dp"/>
+
+        <TextView
+            android:id="@+id/tvCurrentPlace"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="در حال تشخیص مکان..."
+            android:textColor="#7ee787"
+            android:textSize="18sp"
+            android:gravity="center"
+            android:padding="8dp"
+            android:background="#1A237E"
+            android:layout_marginBottom="16dp"/>
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/text_on_dark"
+            android:textSize="22sp"
+            android:gravity="center"
+            android:padding="24dp"
+            android:lineSpacingMultiplier="1.3"
+            android:layout_marginBottom="24dp"/>
+
+        <!-- ====== Progress bar during localization ====== -->
+        <ProgressBar
+            android:id="@+id/progressDetecting"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:progressTint="#58a6ff"
+            android:layout_marginBottom="24dp"/>
+
+        <!-- ====== Camera preview (only shown when active) ====== -->
+        <androidx.camera.view.PreviewView
+            android:id="@+id/previewView"
+            android:layout_width="match_parent"
+            android:layout_height="180dp"
+            android:background="#000000"
+            android:visibility="gone"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- ====== Quick destination suggestions ====== -->
+        <LinearLayout
+            android:id="@+id/suggestionsContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="مقصد خود را بگویید یا انتخاب کنید:"
+                android:textColor="#8b949e"
+                android:textSize="14sp"
+                android:gravity="center"
+                android:layout_marginBottom="8dp"/>
+        </LinearLayout>
+
+        <!-- ====== Big buttons ====== -->
+        <LinearLayout
+            android:id="@+id/mainButtons"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="8dp">
+
+            <Button
+                android:id="@+id/btnSpeakDestination"
+                style="@style/HoshbinaButton.Success"
+                android:text="🎤 گفتن مقصد"
+                android:contentDescription="دکمه بزرگ برای گفتن نام مقصد"
+                android:visibility="gone"/>
+
+            <Button
+                android:id="@+id/btnStartRecord"
+                style="@style/HoshbinaButton.Info"
+                android:text="📹 اسکن مسیر جدید"
+                android:contentDescription="ضبط مسیر جدید"/>
+
+            <Button
+                android:id="@+id/btnMarkPlace"
+                style="@style/HoshbinaButton"
+                android:backgroundTint="#6e40c9"
+                android:text="📍 ثبت مکان جدید"
+                android:contentDescription="ثبت مکان فعلی به عنوان یک مکان ثابت مثل خانه یا مدرسه"/>
+        </LinearLayout>
+
+        <!-- ====== Emergency ====== -->
+        <Button
+            android:id="@+id/btnSOS"
+            style="@style/HoshbinaButton.Critical"
+            android:layout_width="match_parent"
+            android:layout_height="100dp"
+            android:text="🆘 کمک اضطراری"
+            android:textSize="24sp"
+            android:layout_marginTop="24dp"/>
+    </LinearLayout>
+</FrameLayout>
