@@ -1,0 +1,4 @@
+opcv>=4.8
+numpy>=1.24
+# مدل واقعی (اختیاری، برای simulate.py):
+# ultralytics>=8.1

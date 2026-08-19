@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">هوش‌بینا</string>
+    <string name="home_title">هوش‌بینا</string>
+    <string name="home_subtitle">راهنمای هوشمند نابینایان</string>
+    <string name="btn_start_nav">شروع مسیریابی</string>
+    <string name="btn_record_route">ضبط مسیر جدید</string>
+    <string name="btn_routes">مسیرهای ذخیره‌شده</string>
+    <string name="btn_settings">تنظیمات</string>
+    <string name="navigating_hint">در حال هدایت…</string>
+    <string name="recording_hint">در حال ضبط مسیر…</string>
+    <string name="hint_listen">برای توقف، بگویید توقف</string>
+    <string name="permission_camera">دسترسی دوربین برای تشخیص موانع لازم است</string>
+    <string name="permission_location">دسترسی موقعیت برای مسیریابی لازم است</string>
+    <string name="permission_mic">دسترسی میکروفون برای دستورات صوتی لازم است</string>
+    <string name="route_name_prompt">نام مسیر را وارد کنید (مثلاً: خانه تا مدرسه)</string>
+    <string name="status_ready">آماده</string>
+    <string name="status_no_model">مدل تشخیص در assets قرار داده نشده — در حالت ضبط مسیر قابل استفاده است</string>
+    <string name="stop_nav">توقف</string>
+    <string name="mark_caution">علامت‌گذاری خطر</string>
+    <string name="mark_crosswalk">علامت‌گذاری تقاطع</string>
+    <string name="finish_recording">پایان ضبط</string>
+</resources>

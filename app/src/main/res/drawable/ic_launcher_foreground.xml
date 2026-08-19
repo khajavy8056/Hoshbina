@@ -1,0 +1,24 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- پس‌زمینه دایره‌ای آبی -->
+    <path
+        android:fillColor="#0D47A1"
+        android:pathData="M54,54m-40,0a40,40 0,1 1,80 0a40,40 0,1 1,-80 0"/>
+    <!-- حرف ه به شکل چشم ساده -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M28,54 C34,40 74,40 80,54 C74,68 34,68 28,54 Z"/>
+    <circle
+        android:fillColor="#0D47A1"
+        android:cx="54"
+        android:cy="54"
+        android:r="10"/>
+    <circle
+        android:fillColor="#FFFFFF"
+        android:cx="57"
+        android:cy="51"
+        android:r="3"/>
+</vector>

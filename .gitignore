@@ -1,0 +1,42 @@
+# Android / Gradle
+*.iml
+.gradle/
+local.properties
+.idea/
+.DS_Store
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+app/build/
+*.apk
+*.ap_
+*.aab
+
+# Python / Backend
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.venv/
+.venv-*/
+venv/
+.env
+backend/uploads/
+backend/*.db
+backend/.venv/
+hoshbina_memory/
+*.mp4
+*.jpg
+*.png
+!docs/**/*.png
+*.avi
+
+# Models downloaded (large files)
+app/src/main/assets/models/*.tflite
+!app/src/main/assets/models/.gitkeep
+
+# OS
+Thumbs.db
+desktop.ini
